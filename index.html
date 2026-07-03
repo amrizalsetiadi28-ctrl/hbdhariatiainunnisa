@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Untuk Hariati Ainun Nisa 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#5c1a33;
+    --maroon-dark:#3c0f21;
+    --gold:#d4a574;
+    --gold-light:#e9cfa3;
+    --cream:#fdf6f0;
+    --blush:#f7d9e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    height:100%;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(160deg,var(--maroon-dark),var(--maroon) 55%,#7a2743);
+    color:var(--cream);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--maroon-dark);}
+
+  /* ===== FLOATING HEARTS BACKGROUND ===== */
+  #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
+  .heart{
+    position:absolute;bottom:-10%;
+    color:rgba(233,207,163,.35);
+    font-size:18px;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translateY(-110vh) translateX(20px) rotate(25deg);opacity:0;}
+  }
+
+  /* ===== GATE / OPENING SCREEN ===== */
+  #gate{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:30px;
+    background:radial-gradient(circle at 50% 30%,#7a2743,var(--maroon-dark) 75%);
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #gate .envelope{font-size:64px;margin-bottom:18px;animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  #gate h1{
+    font-family:'Dancing Script',cursive;
+    font-size:2.4rem;color:var(--gold-light);margin-bottom:10px;
+  }
+  #gate p{font-weight:300;font-size:.95rem;color:var(--blush);margin-bottom:28px;max-width:320px;}
+  #openBtn{
+    background:linear-gradient(135deg,var(--gold),#b8894f);
+    color:var(--maroon-dark);border:none;padding:14px 34px;border-radius:40px;
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.5px;
+    cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);
+    transition:transform .25s ease;
+  }
+  #openBtn:active{transform:scale(.96);}
+  #gate.hide{opacity:0;visibility:hidden;}
+
+  /* ===== MAIN WRAPPER ===== */
+  #mainContent{position:relative;z-index:2;display:none;max-width:520px;margin:0 auto;padding:40px 20px 60px;}
+
+  .ornament{text-align:center;color:var(--gold);font-size:1.2rem;letter-spacing:8px;margin:10px 0;opacity:.8;}
+  .divider{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto;}
+
+  header.hero{text-align:center;padding:10px 0 20px;}
+  header.hero .label{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);opacity:.85;}
+  header.hero h1{
+    font-family:'Dancing Script',cursive;
+    font-size:2.8rem;color:var(--cream);margin:8px 0;
+    text-shadow:0 2px 12px rgba(0,0,0,.3);
+  }
+  header.hero .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;color:var(--blush);}
+
+  /* ===== CARD ===== */
+  .card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(212,165,116,.35);
+    border-radius:20px;padding:24px 18px;margin:22px 0;
+    backdrop-filter:blur(6px);
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .card h2{
+    font-family:'Playfair Display',serif;font-weight:500;font-size:1.15rem;
+    text-align:center;color:var(--gold-light);margin-bottom:16px;
+  }
+  .card h2 .sm{display:block;font-family:'Poppins';font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--blush);opacity:.75;margin-bottom:4px;}
+
+  /* ===== TIMER GRID ===== */
+  .timer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+  .timer-grid.four{grid-template-columns:repeat(4,1fr);}
+  .t-box{
+    background:linear-gradient(160deg,rgba(212,165,116,.18),rgba(212,165,116,.05));
+    border:1px solid rgba(212,165,116,.3);
+    border-radius:12px;padding:10px 2px;text-align:center;
+  }
+  .t-box .num{
+    font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;color:var(--gold-light);
+    display:block;line-height:1;
+  }
+  .t-box .lbl{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--blush);opacity:.8;display:block;margin-top:6px;}
+
+  .caption{text-align:center;font-size:.8rem;color:var(--blush);opacity:.85;margin-top:14px;font-style:italic;}
+
+  /* ===== SLIDESHOW ===== */
+  .slideshow{position:relative;width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35);border:2px solid rgba(212,165,116,.4);}
+  .slideshow img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity 1.4s ease;
+  }
+  .slideshow img.active{opacity:1;}
+  .slideshow .frame-label{
+    position:absolute;bottom:0;left:0;right:0;padding:16px 14px 12px;
+    background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);
+    font-family:'Dancing Script',cursive;font-size:1.2rem;color:#fff;
+  }
+
+  /* ===== GALLERY GRID ===== */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .gallery img{width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid rgba(212,165,116,.35);display:block;}
+  .gallery .wide{grid-column:span 2;height:170px;}
+
+  .video-gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .video-gallery video{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid rgba(212,165,116,.35);display:block;background:#000;}
+  .video-gallery .vid-wrap{position:relative;}
+  .video-gallery .vid-wrap::after{
+    content:'🔇';position:absolute;top:8px;right:8px;
+    width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);
+    color:#fff;font-size:.7rem;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;
+  }
+  .video-gallery .vid-wrap.unmuted::after{content:'🔊';}
+
+  /* ===== TIMELINE (PERJALANAN CINTA) ===== */
+  .timeline{position:relative;padding-left:26px;margin-top:6px;}
+  .timeline::before{
+    content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;
+    background:linear-gradient(180deg,var(--gold),rgba(212,165,116,.15));
+  }
+  .tl-item{position:relative;padding-bottom:22px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:-26px;top:3px;width:12px;height:12px;border-radius:50%;
+    background:var(--gold-light);box-shadow:0 0 0 4px rgba(212,165,116,.2);
+  }
+  .tl-date{font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold-light);font-weight:600;}
+  .tl-text{font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;color:var(--blush);margin-top:3px;line-height:1.5;}
+
+  .msg-text{font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem;line-height:1.8;color:var(--blush);text-align:center;}
+
+  /* ===== BIRTHDAY VIEW ===== */
+  #birthdayView{display:none;}
+  #birthdayView header.hero h1{font-size:2.3rem;}
+  .cake{text-align:center;font-size:3rem;margin:6px 0 4px;animation:pulse 1.8s ease-in-out infinite;}
+
+  /* ===== CONFETTI ===== */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden;display:none;}
+  .confetti-piece{position:absolute;top:-5%;width:8px;height:14px;opacity:.9;animation:confettiFall linear forwards;}
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(540deg);opacity:0;}
+  }
+
+  #musicBtn{
+    position:fixed;bottom:18px;right:18px;z-index:45;
+    width:48px;height:48px;border-radius:50%;border:1px solid rgba(212,165,116,.5);
+    background:rgba(60,15,33,.85);color:var(--gold-light);font-size:1.1rem;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+
+  footer{text-align:center;font-size:.75rem;color:var(--blush);opacity:.6;margin-top:10px;}
+
+  @media(max-width:360px){
+    .t-box .num{font-size:1.2rem;}
+    header.hero h1{font-size:2.2rem;}
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+<div id="confetti"></div>
+
+<!-- ============ GATE ============ -->
+<div id="gate">
+  <div class="envelope">💌</div>
+  <h1>Untuk Ainun,</h1>
+  <p>Ada sesuatu yang sudah aku siapkan khusus untukmu. Ketuk untuk membukanya ya, sayang.</p>
+  <button id="openBtn">Buka Suratnya 🤍</button>
+</div>
+
+<!-- ============ AUDIO ============ -->
+<!-- GANTI "music/lagu.mp3" dengan link lagu kamu, atau kirim file lagunya ke Claude untuk disematkan langsung -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music/lagu.mp3" type="audio/mpeg">
+</audio>
+<div id="musicBtn">🔊</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div id="mainContent">
+
+  <!-- ===== COUNTDOWN VIEW (sebelum ultah) ===== -->
+  <div id="countdownView">
+    <div class="ornament">❦ ❧ ❦</div>
+    <header class="hero">
+      <div class="label">Untuk Kekasihku</div>
+      <h1>Hariati Ainun Nisa</h1>
+      <div class="sub">setiap detik bersamamu adalah hadiah</div>
+    </header>
+
+    <div class="card">
+      <h2><span class="sm">Sudah Berjalan</span>Kita Bersama Selama</h2>
+      <div class="timer-grid" id="loveTimer">
+        <div class="t-box"><span class="num" id="lv-month">00</span><span class="lbl">Bulan</span></div>
+        <div class="t-box"><span class="num" id="lv-day">00</span><span class="lbl">Hari</span></div>
+        <div class="t-box"><span class="num" id="lv-hour">00</span><span class="lbl">Jam</span></div>
+        <div class="t-box"><span class="num" id="lv-min">00</span><span class="lbl">Menit</span></div>
+        <div class="t-box"><span class="num" id="lv-sec">00</span><span class="lbl">Detik</span></div>
+      </div>
+      <p class="caption">sejak 21 Desember 2025 ✨</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Menghitung Hari</span>Menuju Hari Spesialmu</h2>
+      <div class="timer-grid four" id="bdayTimer">
+        <div class="t-box"><span class="num" id="bd-day">00</span><span class="lbl">Hari</span></div>
+        <div class="t-box"><span class="num" id="bd-hour">00</span><span class="lbl">Jam</span></div>
+        <div class="t-box"><span class="num" id="bd-min">00</span><span class="lbl">Menit</span></div>
+        <div class="t-box"><span class="num" id="bd-sec">00</span><span class="lbl">Detik</span></div>
+      </div>
+      <p class="caption">menuju 15 November 🎂</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Galeri</span>Dirimu</h2>
+      <div class="slideshow" id="slideshow">
+        <!-- GANTI src di bawah dengan foto kamu berdua (kirim foto ke Claude agar bisa disematkan langsung) -->
+        <img src="images/foto1.jpg" class="active">
+        <img src="images/foto2.jpg">
+        <img src="images/foto3.jpg">
+        <img src="images/foto4.jpg">
+        <div class="frame-label">selalu cantik, di setiap momen 🤍</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Kenangan</span>Foto Momen Bersama</h2>
+      <div class="gallery">
+        <img src="images/momen1.jpg" class="wide">
+        <img src="images/momen2.jpg">
+        <img src="images/momen3.jpg">
+        <img src="images/momen4.jpg">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Rekaman</span>Video Momen Bersama</h2>
+      <div class="video-gallery">
+        <!-- Video otomatis terputar (tanpa suara). Ketuk video untuk menghidupkan suara,
+             musik latar akan berhenti sementara agar suaranya tidak tercampur. -->
+        <div class="vid-wrap"><video src="videos/video1.mp4" muted loop autoplay playsinline controls></video></div>
+        <div class="vid-wrap"><video src="videos/video2.mp4" muted loop autoplay playsinline controls></video></div>
+        <div class="vid-wrap"><video src="videos/video3.mp4" muted loop autoplay playsinline controls></video></div>
+        <div class="vid-wrap"><video src="videos/video4.mp4" muted loop autoplay playsinline controls></video></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Kisah Kita</span>Perjalanan Cinta Kita</h2>
+      <!-- Silakan edit tanggal & teks di bawah sesuai momen kalian -->
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">21 Desember 2025</div>
+          <div class="tl-text">Hari di mana kita resmi jadian 🤍</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Edit tanggal di sini</div>
+          <div class="tl-text">Tulis momen spesial kalian di sini, misalnya kencan pertama, tempat favorit, atau hal lucu yang kalian ingat.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Edit tanggal di sini</div>
+          <div class="tl-text">Tambahkan sebanyak yang kamu mau — cukup salin ulang blok "tl-item" ini di kode HTML.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">15 November 2026</div>
+          <div class="tl-text">Ulang tahunmu — hari yang sudah aku nanti-nantikan 🎂</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="msg-text">"Menunggu hari ulang tahunmu terasa seperti menunggu matahari terbit —<br>aku tahu sesuatu yang indah akan datang."</p>
+    <div class="ornament">❦ ❧ ❦</div>
+  </div>
+
+  <!-- ===== BIRTHDAY VIEW (muncul otomatis saat 15 Nov 00:00) ===== -->
+  <div id="birthdayView">
+    <div class="cake">🎂🎉🤍</div>
+    <header class="hero">
+      <div class="label">Selamat Ulang Tahun</div>
+      <h1>Hariati Ainun Nisa</h1>
+      <div class="sub">semoga hari ini seindah dirimu</div>
+    </header>
+
+    <div class="card">
+      <p class="msg-text">Selamat ulang tahun, sayangku 🤍<br><br>
+      Terima kasih sudah menjadi bagian paling indah dalam hidupku. Semoga di usia baru ini kamu selalu sehat, bahagia, dan segala yang kamu impikan perlahan menjadi nyata. Aku bersyukur bisa berjalan bersamamu, hari ini dan seterusnya.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Sudah Berjalan</span>Kita Bersama Selama</h2>
+      <div class="timer-grid" id="loveTimerBday">
+        <div class="t-box"><span class="num" id="lv2-month">00</span><span class="lbl">Bulan</span></div>
+        <div class="t-box"><span class="num" id="lv2-day">00</span><span class="lbl">Hari</span></div>
+        <div class="t-box"><span class="num" id="lv2-hour">00</span><span class="lbl">Jam</span></div>
+        <div class="t-box"><span class="num" id="lv2-min">00</span><span class="lbl">Menit</span></div>
+        <div class="t-box"><span class="num" id="lv2-sec">00</span><span class="lbl">Detik</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Galeri</span>Dirimu</h2>
+      <div class="slideshow" id="slideshow2">
+        <img src="images/foto1.jpg" class="active">
+        <img src="images/foto2.jpg">
+        <img src="images/foto3.jpg">
+        <img src="images/foto4.jpg">
+        <div class="frame-label">happy birthday, cintaku 🤍</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Kenangan</span>Foto Momen Bersama</h2>
+      <div class="gallery">
+        <img src="images/momen1.jpg" class="wide">
+        <img src="images/momen2.jpg">
+        <img src="images/momen3.jpg">
+        <img src="images/momen4.jpg">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="sm">Rekaman</span>Video Momen Bersama</h2>
+      <div class="video-gallery">
+        <div class="vid-wrap"><video src="videos/video1.mp4" muted loop autoplay playsinline controls></video></div>
+        <div class="vid-wrap"><video src="videos/video2.mp4" muted loop autoplay playsinline controls></video></div>
+        <div class="vid-wrap"><video src="videos/video3.mp4" muted loop autoplay playsinline controls></video></div>
+        <div class="vid-wrap"><video src="videos/video4.mp4" muted loop autoplay playsinline controls></video></div>
+      </div>
+    </div>
+
+    <div class="ornament">❦ ❧ ❦</div>
+  </div>
+
+  <footer>dibuat dengan sepenuh hati, untukmu 🤍</footer>
+</div>
+
+<script>
+  /* ================= TARGET DATES ================= */
+  const jadianDate = new Date(2025, 11, 21, 0, 0, 0);   // 21 Desember 2025
+  const birthdayTarget = new Date(2026, 10, 15, 0, 0, 0); // 15 November 2026, 00:00
+
+  /* ================= FLOATING HEARTS ================= */
+  const heartsWrap = document.getElementById('hearts');
+  const heartSymbols = ['🤍','♥','❀'];
+  for(let i=0;i<18;i++){
+    const h = document.createElement('div');
+    h.className='heart';
+    h.textContent = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+    h.style.left = Math.random()*100+'vw';
+    h.style.fontSize = (12+Math.random()*16)+'px';
+    h.style.animationDuration = (10+Math.random()*14)+'s';
+    h.style.animationDelay = (Math.random()*10)+'s';
+    heartsWrap.appendChild(h);
+  }
+
+  /* ================= GATE / MUSIC ================= */
+  const gate = document.getElementById('gate');
+  const openBtn = document.getElementById('openBtn');
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  let musicPlaying = false;
+
+  openBtn.addEventListener('click', () => {
+    gate.classList.add('hide');
+    document.getElementById('mainContent').style.display = 'block';
+    music.play().then(()=>{ musicPlaying = true; }).catch(()=>{ musicPlaying = false; });
+    setTimeout(()=>{ gate.style.display='none'; }, 850);
+  });
+
+  musicBtn.addEventListener('click', () => {
+    if(musicPlaying){ music.pause(); musicBtn.textContent='🔇'; musicPlaying=false; }
+    else { music.play(); musicBtn.textContent='🔊'; musicPlaying=true; }
+  });
+
+  /* ================= DURATION SINCE JADIAN ================= */
+  function getDuration(start, now){
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let days = now.getDate() - start.getDate();
+    let hours = now.getHours() - start.getHours();
+    let minutes = now.getMinutes() - start.getMinutes();
+    let seconds = now.getSeconds() - start.getSeconds();
+
+    if(seconds<0){seconds+=60;minutes--;}
+    if(minutes<0){minutes+=60;hours--;}
+    if(hours<0){hours+=24;days--;}
+    if(days<0){
+      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += prevMonth.getDate();
+      months--;
+    }
+    if(months<0){months+=12;years--;}
+    const totalMonths = years*12 + months;
+    return {totalMonths, days, hours, minutes, seconds};
+  }
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function updateLoveTimer(){
+    const d = getDuration(jadianDate, new Date());
+    const vals = {month:d.totalMonths, day:d.days, hour:d.hours, min:d.minutes, sec:d.seconds};
+    ['month','day','hour','min','sec'].forEach(k=>{
+      const a = document.getElementById('lv-'+k);
+      const b = document.getElementById('lv2-'+k);
+      if(a) a.textContent = pad(vals[k]);
+      if(b) b.textContent = pad(vals[k]);
+    });
+  }
+
+  /* ================= COUNTDOWN TO BIRTHDAY ================= */
+  let switched = false;
+  function updateBdayCountdown(){
+    const now = new Date();
+    const diff = birthdayTarget - now;
+
+    if(diff <= 0){
+      if(!switched){
+        switched = true;
+        document.getElementById('countdownView').style.display='none';
+        document.getElementById('birthdayView').style.display='block';
+        launchConfetti();
+      }
+      return;
+    }
+    const day = Math.floor(diff/(1000*60*60*24));
+    const hour = Math.floor((diff/(1000*60*60))%24);
+    const min = Math.floor((diff/(1000*60))%60);
+    const sec = Math.floor((diff/1000)%60);
+    document.getElementById('bd-day').textContent = pad(day);
+    document.getElementById('bd-hour').textContent = pad(hour);
+    document.getElementById('bd-min').textContent = pad(min);
+    document.getElementById('bd-sec').textContent = pad(sec);
+  }
+
+  setInterval(()=>{ updateLoveTimer(); updateBdayCountdown(); }, 1000);
+  updateLoveTimer(); updateBdayCountdown();
+
+  /* ================= SINKRONISASI MUSIK & VIDEO ================= */
+  /* Musik latar otomatis berhenti sementara jika ada video yang diputar
+     dengan suara (unmute), lalu lanjut lagi otomatis begitu video
+     di-mute/pause/selesai, supaya suaranya tidak tercampur. */
+  const allVideos = document.querySelectorAll('.video-gallery video');
+
+  function anyVideoPlayingUnmuted(){
+    return Array.from(allVideos).some(v => !v.paused && !v.muted);
+  }
+
+  function syncMusicWithVideos(){
+    if(anyVideoPlayingUnmuted()){
+      if(!music.paused) music.pause();
+    } else if(musicPlaying && music.paused){
+      music.play().catch(()=>{});
+    }
+  }
+
+  allVideos.forEach(v => {
+    ['play','pause','ended','volumechange'].forEach(evt => {
+      v.addEventListener(evt, () => {
+        // update ikon speaker pada wrapper video
+        const wrap = v.closest('.vid-wrap');
+        if(wrap){ wrap.classList.toggle('unmuted', !v.muted); }
+        syncMusicWithVideos();
+      });
+    });
+  });
+
+  /* ================= SLIDESHOW ================= */
+  function runSlideshow(id){
+    const imgs = document.querySelectorAll('#'+id+' img');
+    if(!imgs.length) return;
+    let idx = 0;
+    setInterval(()=>{
+      imgs[idx].classList.remove('active');
+      idx = (idx+1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, 3500);
+  }
+  runSlideshow('slideshow');
+  runSlideshow('slideshow2');
+
+  /* ================= CONFETTI ON BIRTHDAY ================= */
+  function launchConfetti(){
+    const wrap = document.getElementById('confetti');
+    wrap.style.display='block';
+    const colors = ['#d4a574','#f7d9e3','#fdf6f0','#e9cfa3'];
+    for(let i=0;i<70;i++){
+      const p = document.createElement('div');
+      p.className='confetti-piece';
+      p.style.left = Math.random()*100+'vw';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.animationDuration = (3+Math.random()*3)+'s';
+      p.style.animationDelay = (Math.random()*2)+'s';
+      wrap.appendChild(p);
+    }
+    setTimeout(()=>{ wrap.style.display='none'; }, 8000);
+  }
+</script>
+
+</body>
+</html>
